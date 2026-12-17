@@ -74,6 +74,7 @@ var compareCmd = &cobra.Command{
 				fmt.Fprintf(progress, "model %s (bench %d)...\n", model, bs)
 				s, err := compare.RunRepeated(cmd.Context(), bench.Config{
 					URL:         url,
+					StatsURL:    "http://localhost:8000/stats",
 					MODELS:      model,
 					BATCHSIZE:   bs,
 					CONCURRENCY: concurrency,

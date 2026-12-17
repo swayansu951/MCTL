@@ -70,6 +70,7 @@ func Run(ctx context.Context, cfg Config) (Result, error) {
 	// get the cpu metrics compute cost and peak time
 	var ss statsSummary
 	var pollWG sync.WaitGroup
+
 	if cfg.StatsURL != "" {
 		pollWG.Add(1)
 		go func() {
@@ -77,7 +78,6 @@ func Run(ctx context.Context, cfg Config) (Result, error) {
 			ss = pollStats(ctx, cfg.StatsURL, 500*time.Millisecond)
 		}()
 	}
-	pollWG.Wait()
 
 	// without initializing the mutex lock we will update the slice
 	// and keep the request sending in a loop till the timelimit is not ended or been canceled
@@ -105,6 +105,7 @@ func Run(ctx context.Context, cfg Config) (Result, error) {
 		}(&stats[i])
 	}
 	wg.Wait()
+	pollWG.Wait()
 	elapsed := time.Since(start)
 
 	var all []time.Duration
@@ -114,15 +115,7 @@ func Run(ctx context.Context, cfg Config) (Result, error) {
 	errs := 0
 	for _, s := range stats {
 		all = append(all, s.latency...)
-		errs += s.errors
-	}
-
-	for _, s := range stats {
 		allCompute = append(allCompute, s.compute...)
-		errs += s.errors
-	}
-
-	for _, s := range stats {
 		allOverhead = append(allOverhead, s.overhead...)
 		errs += s.errors
 	}

@@ -42,6 +42,7 @@ var benchrunCmd = &cobra.Command{
 
 		cfg := bench.Config{
 			URL:         Url,
+			StatsURL:    "http://localhost:8000/stats",
 			MODELS:      args[0],
 			BATCHSIZE:   Batchsize,
 			CONCURRENCY: Concurrency,

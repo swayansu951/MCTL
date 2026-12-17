@@ -181,7 +181,7 @@ func (s *Store) ListRuns(ctx context.Context, limit int) ([]RunRow, error) {
 	for rows.Next() {
 		var r RunRow
 		var created string
-		if err := rows.Scan(&r.ID, created, &r.Kind, &r.Concurrency, &r.Repeats, &r.Rows, &r.Models); err != nil {
+		if err := rows.Scan(&r.ID, &created, &r.Kind, &r.Concurrency, &r.Repeats, &r.Rows, &r.Models); err != nil {
 			return nil, err
 		}
 		r.CreatedAt, _ = time.Parse(time.RFC3339, created)

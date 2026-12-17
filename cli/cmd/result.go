@@ -53,6 +53,9 @@ var ListComparisionCmd = &cobra.Command{
 		}
 
 		listRuns, err := st.ListRuns(cmd.Context(), limit)
+		if err != nil {
+			return fmt.Errorf("failed to list benchmark runs : %w", err)
+		}
 
 		for _, d := range listRuns {
 			t.Rows = append(t.Rows, []string{
@@ -75,7 +78,7 @@ var ShowIdCompCmd = &cobra.Command{
 	Short: "show the result stored in the database based on the ID",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		id, err := strconv.ParseInt(args[0], 5, 64)
+		id, err := strconv.ParseInt(args[0], 10, 64)
 		if err != nil {
 			return fmt.Errorf("Invalid index value %q\n see 'mctl result list'", args[0])
 		}
